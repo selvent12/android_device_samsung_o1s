@@ -15,6 +15,7 @@ from extract_utils.main import (
 
 namespace_imports = [
     'device/samsung/universal2100-common',
+    'hardware/samsung',
     'hardware/samsung_slsi-linaro/exynos',
     'hardware/samsung_slsi-linaro/graphics',
     'vendor/samsung/universal2100-common',
