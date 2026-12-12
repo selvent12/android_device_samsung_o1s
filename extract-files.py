@@ -4,10 +4,13 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
+import os
+
 from extract_utils.fixups_blob import (
     blob_fixup,
     blob_fixups_user_type,
 )
+from extract_utils.utils import run_cmd
 from extract_utils.main import (
     ExtractUtils,
     ExtractUtilsModule,
@@ -21,7 +24,26 @@ namespace_imports = [
     'vendor/samsung/universal2100-common',
 ]
 
+def set_soname(soname: str):
+    # hardware/samsung (lineage-24.0) installs its own
+    # libsamsungSoundbooster_plus.so, so the blob is shipped as *_sec.so
+    # (see audio_effects.xml) and its DT_SONAME must match that file name.
+    def impl(ctx, file, file_path, *args, **kwargs):
+        patchelf = os.path.join(
+            os.path.dirname(os.path.realpath(__file__)),
+            '../../../prebuilts/extract-tools/linux-x86/bin/patchelf-0_18',
+        )
+        run_cmd([patchelf, '--set-soname', soname, file_path])
+
+    return impl
+
+
 blob_fixups: blob_fixups_user_type = {
+    (
+        'vendor/lib/soundfx/libsamsungSoundbooster_plus.so',
+        'vendor/lib64/soundfx/libsamsungSoundbooster_plus.so',
+    ): blob_fixup()
+        .call(set_soname('libsamsungSoundbooster_plus_sec.so'), need_tmp_dir=False),
     'vendor/lib64/libexynoscamera3.so': blob_fixup()
         # NOP SecCameraIPCtoRIL::enable m_sendRequest()
         .sig_replace('14 00 00 94 0A 00 00 14', '1F 20 03 D5 0A 00 00 14')
