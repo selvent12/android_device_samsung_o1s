@@ -1,5 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <displayConfiguration>
+    <densityMapping>
+        <density>
+            <width>1080</width>
+            <height>2400</height>
+            <density>480</density>
+        </density>
+    </densityMapping>
     <screenBrightnessMap interpolation="linear">
         <point>
             <value>0.0</value>

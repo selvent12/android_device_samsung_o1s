@@ -22,6 +22,7 @@ $(call soong_config_set,samsungCameraVars,extra_ids,52)
 
 # Display
 PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/display/displayconfig_default.xml:$(TARGET_COPY_OUT_VENDOR)/etc/displayconfig/default.xml \
     $(LOCAL_PATH)/configs/display/displayconfig.xml:$(TARGET_COPY_OUT_VENDOR)/etc/displayconfig/display_id_4633128672291735937.xml
 
 # eSIM - the G991B eUICC shares the SIM2 slot with the second nano-SIM

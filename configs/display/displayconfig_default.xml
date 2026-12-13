@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- External monitors. The framework assumes a low density for them, which makes the text too small
+     on the desktop. -->
+<displayConfiguration>
+    <densityMapping>
+        <density>
+            <width>1920</width>
+            <height>1080</height>
+            <density>213</density>
+        </density>
+        <density>
+            <width>2560</width>
+            <height>1440</height>
+            <density>213</density>
+        </density>
+        <density>
+            <width>3840</width>
+            <height>2160</height>
+            <density>320</density>
+        </density>
+    </densityMapping>
+</displayConfiguration>
