@@ -47,4 +47,37 @@
     <screenBrightnessRampSlowIncrease>0.04</screenBrightnessRampSlowIncrease>
     <screenBrightnessRampIncreaseMaxMillis>3000</screenBrightnessRampIncreaseMaxMillis>
     <screenBrightnessRampDecreaseMaxMillis>3000</screenBrightnessRampDecreaseMaxMillis>
+    <!-- The light sensor reports whole lux, so in a dark room one step (1 <-> 2 lux) is already a
+         100% change. Ask for more than one step to brighten there, and for wider margins below
+         50 lux, so the brightness does not pump up and down. Keep the darkening minimum below 1:
+         the framework needs a reading strictly under the threshold, so with 1 or more the screen
+         could never go from 1 lux down to 0. From 50 lux up these are the AOSP defaults. -->
+    <ambientBrightnessChangeThresholds>
+        <brighteningThresholds>
+            <minimum>1.5</minimum>
+            <brightnessThresholdPoints>
+                <brightnessThresholdPoint>
+                    <threshold>0</threshold>
+                    <percentage>25</percentage>
+                </brightnessThresholdPoint>
+                <brightnessThresholdPoint>
+                    <threshold>50</threshold>
+                    <percentage>10</percentage>
+                </brightnessThresholdPoint>
+            </brightnessThresholdPoints>
+        </brighteningThresholds>
+        <darkeningThresholds>
+            <minimum>0.5</minimum>
+            <brightnessThresholdPoints>
+                <brightnessThresholdPoint>
+                    <threshold>0</threshold>
+                    <percentage>35</percentage>
+                </brightnessThresholdPoint>
+                <brightnessThresholdPoint>
+                    <threshold>50</threshold>
+                    <percentage>20</percentage>
+                </brightnessThresholdPoint>
+            </brightnessThresholdPoints>
+        </darkeningThresholds>
+    </ambientBrightnessChangeThresholds>
 </displayConfiguration>
